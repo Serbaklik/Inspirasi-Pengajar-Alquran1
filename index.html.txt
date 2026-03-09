@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inspirasi Pengajar Al-Quran</title>
+
+    <!-- Favicon (pastikan file 5.1.png benar ada di repo yang dituju) -->
+    <link rel="icon" href="https://raw.githubusercontent.com/Serbaklik/GURU-ALQURAN/main/5.1.png" type="image/png">
+
+    <style>
+        /* Full-height layout yang aman untuk mobile/desktop */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            min-height: 100vh;
+        }
+
+        /* Container untuk iframe agar selalu memenuhi layar */
+        .app-frame {
+            display: block;
+            width: 100%;
+            height: 100vh;
+            border: 0;
+        }
+
+        /* Pesan fallback jika iframe gagal dimuat */
+        .fallback {
+            display: none;
+            box-sizing: border-box;
+            padding: 24px;
+            font-family: sans-serif;
+        }
+
+        .show-fallback .fallback { display: block; }
+        .show-fallback .app-frame { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Iframe: tampung aplikasi Google Apps Script -->
+    <iframe
+        id="appFrame"
+        class="app-frame"
+        src="https://script.google.com/macros/s/AKfycby8-ucSOhFkB2fa2ofygvOLdrekoy3Ecn8MsJpB0Oyzvvovfip-H1PMaktKX6e9peEtwA/exec"
+        title="Aplikasi Inspirasi Pengajar Al-Quran"
+        allow="camera; microphone; geolocation; autoplay; clipboard-write">
+    </iframe>
+
+    <!-- Fallback: jika browser memblokir iframe, user bisa buka langsung -->
+    <div class="fallback" id="fallback">
+        <h2>Aplikasi tidak bisa dimuat dalam iframe</h2>
+        <p>Jika halaman di atas kosong, buka aplikasi langsung dengan klik link berikut:</p>
+        <ul>
+            <li><a href="https://script.google.com/macros/s/AKfycby8-ucSOhFkB2fa2ofygvOLdrekoy3Ecn8MsJpB0Oyzvvovfip-H1PMaktKX6e9peEtwA/exec" target="_blank" rel="noopener">Buka Aplikasi (Apps Script)</a></li>
+            <li><a href="https://serbaklik.github.io/Inspirasi-Pengajar-Al-Quran1/" target="_blank" rel="noopener">Halaman GitHub Pages</a></li>
+        </ul>
+        <p>Catatan teknis: jika Apps Script tidak mau terbuka di iframe, kemungkinan pengaturan web app belum mengizinkan embedding atau belum di-deploy untuk "Anyone".</p>
+    </div>
+
+    <script>
+        // Cek apakah iframe berhasil load dalam waktu singkat.
+        // Jika gagal (mis. diblokir oleh X-Frame-Options), tampilkan pesan fallback.
+        (function() {
+            var iframe = document.getElementById('appFrame');
+            var fallback = document.getElementById('fallback');
+
+            // Jika iframe memuat halaman yang kosong atau diblokir, `load` event mungkin tidak terpanggil.
+            // Kita pakai timeout pendek untuk menampilkan fallback bila load tidak terjadi.
+            var loaded = false;
+            iframe.addEventListener('load', function() { loaded = true; });
+
+            setTimeout(function() {
+                if (!loaded) {
+                    document.body.classList.add('show-fallback');
+                }
+            }, 2500); // 2.5 detik, bisa diubah
+        })();
+    </script>
+</body>
+</html>
